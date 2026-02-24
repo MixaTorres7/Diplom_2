@@ -1,6 +1,7 @@
 from data.user_data import get_user_for_register
 import allure
 from data.order_data import get_empty_ingredients, get_fake_ingredients, INGREDIENT_BUN_ID
+import pytest
 
 
 @allure.suite('Тесты на работу с заказами')
