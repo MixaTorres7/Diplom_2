@@ -17,10 +17,13 @@ class TestOrder:
         assert order.get('number') or order.get('_id')
 
     @allure.title("Создание заказа без авторизации")
+    @pytest.mark.xfail("Создание заказа успешно происходит без авторизации")
     def test_make_an_order_without_authorization(self, order_steps):
         make_an_order_without_token = order_steps.make_an_order(token='fake_token')
-        assert make_an_order_without_token.ok
-        assert make_an_order_without_token.json()['success'] is True
+        assert make_an_order_without_token.status_code == 401
+        assert make_an_order_without_token.json()['message'] == 'You should be authorised'
+
+
 
     @allure.title("Создание заказа с ингредиентами")
     def test_make_an_order_with_ingredients(self, order_steps, create_and_delete_user_for_test):
